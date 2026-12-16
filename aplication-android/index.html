@@ -1,0 +1,1925 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aventura de Código Pro — 10 Secciones Detalladas y Consola Offline</title>
+  <style>
+    /* =====================================================================
+       PALETA PASTEL VERDE Y AZUL — DISEÑO EDITORIAL LIMPIO (100% OFFLINE)
+       ===================================================================== */
+    :root {
+      --bg-mint: #e9f7f4;
+      --bg-sky: #e4f2fd;
+      --surface: #ffffff;
+      --surface-subtle: #f6fbfa;
+      --blue: #4f92df;
+      --blue-soft: #dbeeff;
+      --blue-deep: #1e3f66;
+      --green: #48ad7e;
+      --green-soft: #d7f3e4;
+      --green-deep: #184732;
+      --teal: #277e7c;
+      --text: #1f2f3d;
+      --muted: #52667a;
+      --border: #d5e5ee;
+      --console-bg: #15202b;
+      --console-fg: #f1f5f9;
+      --ok-bg: #ebfbf3;
+      --ok-border: #6ee7b7;
+      --ok-fg: #065f46;
+      --err-bg: #fff1f2;
+      --err-border: #fda4af;
+      --err-fg: #9f1239;
+      --radius: 18px;
+      --shadow: 0 12px 28px rgba(39, 126, 124, 0.10);
+      --ease: all 0.22s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(135deg, var(--bg-mint) 0%, var(--bg-sky) 100%);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      padding-bottom: 3.5rem;
+    }
+
+    /* =====================================================================
+       ENCABEZADO PROFESIONAL
+       ===================================================================== */
+    header {
+      background: linear-gradient(125deg, var(--green) 0%, var(--teal) 48%, var(--blue) 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 2.5rem 1.5rem 3.5rem;
+      border-bottom-left-radius: 32px;
+      border-bottom-right-radius: 32px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before,
+    header::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+      pointer-events: none;
+    }
+
+    header::before {
+      width: 240px;
+      height: 240px;
+      top: -80px;
+      left: -60px;
+    }
+
+    header::after {
+      width: 170px;
+      height: 170px;
+      bottom: -55px;
+      right: 7%;
+    }
+
+    .pill-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.22);
+      padding: 0.32rem 1rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      margin-bottom: 0.7rem;
+    }
+
+    header h1 {
+      font-size: clamp(1.85rem, 4vw, 2.65rem);
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      margin-bottom: 0.45rem;
+    }
+
+    header p {
+      max-width: 740px;
+      margin: 0 auto;
+      font-size: 1.02rem;
+      opacity: 0.96;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: -1.75rem auto 0;
+      padding: 0 1.25rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(79, 146, 223, 0.14);
+      margin-bottom: 1.7rem;
+    }
+
+    /* =====================================================================
+       MASCOTA GUÍA "CHIPI" (CSS PURO)
+       ===================================================================== */
+    .mascot-card {
+      background: linear-gradient(135deg, #ffffff 0%, #eefaf6 55%, #eef7ff 100%);
+      border: 2px solid var(--green-soft);
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1.35rem;
+      align-items: center;
+    }
+
+    @media (max-width: 680px) {
+      .mascot-card {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+    }
+
+    .mascot-stage {
+      width: 106px;
+      height: 114px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      animation: mascotFloat 2.8s ease-in-out infinite;
+    }
+
+    @keyframes mascotFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .mascot-antenna {
+      width: 4px;
+      height: 12px;
+      background: var(--teal);
+      position: relative;
+      border-radius: 4px;
+    }
+
+    .mascot-antenna::before {
+      content: "";
+      position: absolute;
+      top: -8px;
+      left: -5px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 3px rgba(72, 173, 126, 0.25);
+    }
+
+    .mascot-head {
+      width: 86px;
+      height: 66px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, #ffffff 0%, #d7f3e4 100%);
+      border: 3px solid var(--teal);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 14px rgba(39, 126, 124, 0.16);
+    }
+
+    .mascot-head::before,
+    .mascot-head::after {
+      content: "";
+      position: absolute;
+      bottom: 15px;
+      width: 10px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(79, 146, 223, 0.45);
+    }
+
+    .mascot-head::before { left: 10px; }
+    .mascot-head::after { right: 10px; }
+
+    .mascot-eyes {
+      display: flex;
+      gap: 18px;
+      margin-bottom: 6px;
+    }
+
+    .eye {
+      width: 10px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--text);
+      animation: blinkEyes 4.2s infinite;
+    }
+
+    @keyframes blinkEyes {
+      0%, 94%, 100% { transform: scaleY(1); }
+      97% { transform: scaleY(0.1); }
+    }
+
+    .mouth {
+      width: 22px;
+      height: 10px;
+      border-bottom: 3px solid var(--teal);
+      border-radius: 0 0 14px 14px;
+      transition: var(--ease);
+    }
+
+    .mascot-stage.mood-cheer .mouth {
+      width: 26px;
+      height: 13px;
+      background: rgba(72, 173, 126, 0.28);
+      border: 2.5px solid var(--teal);
+      border-radius: 4px 4px 16px 16px;
+    }
+
+    .mascot-stage.mood-encourage .mouth {
+      width: 18px;
+      height: 8px;
+      border-bottom: none;
+      border-top: 3px solid var(--blue);
+      border-radius: 14px 14px 0 0;
+      margin-top: 4px;
+    }
+
+    .mascot-body {
+      width: 56px;
+      height: 20px;
+      margin-top: -2px;
+      background: linear-gradient(135deg, var(--blue) 0%, var(--green) 100%);
+      border-radius: 10px 10px 16px 16px;
+      border: 2px solid var(--teal);
+    }
+
+    .mascot-bubble-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .mascot-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .mascot-name {
+      font-weight: 800;
+      font-size: 1.02rem;
+      color: var(--teal);
+    }
+
+    .mascot-mood-tag {
+      background: var(--blue-soft);
+      color: var(--blue-deep);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.22rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    .mascot-speech {
+      font-size: 0.96rem;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.8rem 1rem;
+    }
+
+    .mascot-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    @media (max-width: 680px) {
+      .mascot-actions {
+        justify-content: center;
+      }
+    }
+
+    /* =====================================================================
+       SELECTOR DE LENGUAJES Y 10 SECCIONES
+       ===================================================================== */
+    .top-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.95rem;
+    }
+
+    .tag-label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.75px;
+      color: var(--teal);
+    }
+
+    .xp-pill {
+      background: var(--green-soft);
+      color: var(--green-deep);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .lang-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+      gap: 0.65rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .lang-btn {
+      border: 2px solid var(--blue-soft);
+      background: #f7fbff;
+      color: var(--text);
+      padding: 0.75rem 0.85rem;
+      border-radius: 12px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      transition: var(--ease);
+    }
+
+    .lang-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--green);
+      background: var(--green-soft);
+    }
+
+    .lang-btn.active {
+      background: linear-gradient(135deg, var(--green) 0%, var(--teal) 100%);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 5px 14px rgba(39, 126, 124, 0.25);
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--blue);
+    }
+
+    .lang-btn.active .dot {
+      background: #ffffff;
+    }
+
+    .sections-bar-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+      padding-top: 0.95rem;
+      border-top: 1px dashed var(--border);
+    }
+
+    .sections-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(94px, 1fr));
+      gap: 0.55rem;
+    }
+
+    .sec-btn {
+      border: 2px solid #dbeafe;
+      background: #f8fafc;
+      color: var(--text);
+      padding: 0.58rem 0.5rem;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--ease);
+      text-align: center;
+    }
+
+    .sec-btn:hover {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .sec-btn.active {
+      background: var(--blue);
+      color: #ffffff;
+      border-color: var(--blue);
+    }
+
+    .sec-btn.solved {
+      border-color: var(--green);
+      background: var(--green-soft);
+      color: var(--green-deep);
+    }
+
+    .sec-btn.active.solved {
+      background: linear-gradient(135deg, var(--green) 0%, var(--teal) 100%);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    /* =====================================================================
+       SECCIÓN DETALLADA: EXPLICACIÓN PROFUNDA, PUNTOS CLAVE Y EJEMPLO
+       ===================================================================== */
+    .panel-anim {
+      animation: fadePanel 0.3s ease;
+    }
+
+    @keyframes fadePanel {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .lesson-card {
+      border-left: 6px solid var(--green);
+    }
+
+    .lesson-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .lesson-title {
+      font-size: 1.55rem;
+      color: var(--text);
+    }
+
+    .sec-badge {
+      background: var(--blue-soft);
+      color: var(--blue-deep);
+      padding: 0.32rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .deep-summary {
+      font-size: 0.98rem;
+      color: var(--text);
+      margin-bottom: 0.8rem;
+    }
+
+    .deep-detail {
+      background: var(--surface-subtle);
+      border-left: 4px solid var(--teal);
+      border-radius: 10px;
+      padding: 0.85rem 1.05rem;
+      font-size: 0.94rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .lesson-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 1.35rem;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .lesson-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .info-subgrid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+    }
+
+    @media (max-width: 600px) {
+      .info-subgrid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .detail-box {
+      background: #f2fbf8;
+      border: 1px solid #bfe7d3;
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+    }
+
+    .detail-box.blue-box {
+      background: #f3f9ff;
+      border-color: #c7e2ff;
+    }
+
+    .detail-box strong {
+      display: block;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--green-deep);
+      margin-bottom: 0.45rem;
+    }
+
+    .detail-box.blue-box strong {
+      color: var(--blue-deep);
+    }
+
+    .detail-box ol,
+    .detail-box ul {
+      padding-left: 1.15rem;
+      font-size: 0.9rem;
+    }
+
+    .detail-box li {
+      margin-bottom: 0.32rem;
+    }
+
+    .code-panel {
+      background: var(--console-bg);
+      color: var(--console-fg);
+      border-radius: 14px;
+      padding: 1.05rem;
+      overflow-x: auto;
+    }
+
+    .code-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .code-tag {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: #7dd3fc;
+      font-family: monospace;
+      font-weight: 700;
+    }
+
+    .btn-copy {
+      background: rgba(72, 173, 126, 0.24);
+      color: #a7f3d0;
+      border: 1px solid rgba(72, 173, 126, 0.5);
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--ease);
+    }
+
+    .btn-copy:hover {
+      background: rgba(72, 173, 126, 0.4);
+    }
+
+    .code-caption {
+      margin-top: 0.75rem;
+      padding-top: 0.65rem;
+      border-top: 1px dashed rgba(255, 255, 255, 0.14);
+      font-size: 0.83rem;
+      color: #cbd5e1;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    pre {
+      margin: 0;
+      font-family: "Consolas", "Monaco", "Courier New", monospace;
+      font-size: 0.87rem;
+      line-height: 1.54;
+      white-space: pre;
+    }
+
+    /* =====================================================================
+       RETO DIFÍCIL AL FINAL DE CADA SECCIÓN + CONSOLA INTERACTIVA
+       ===================================================================== */
+    .challenge-card {
+      border: 2px solid var(--blue-soft);
+      background: linear-gradient(145deg, #ffffff 0%, #f2f9ff 100%);
+    }
+
+    .hard-tag {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #7dd3fc;
+      padding: 0.25rem 0.78rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+
+    .challenge-card h2 {
+      color: var(--teal);
+      font-size: 1.35rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .challenge-statement {
+      background: #ffffff;
+      border-left: 4px solid var(--blue);
+      padding: 0.95rem 1.1rem;
+      border-radius: 10px;
+      margin: 0.75rem 0 1.15rem;
+      font-size: 0.95rem;
+    }
+
+    .editor-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .editor-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    textarea.code-area {
+      width: 100%;
+      min-height: 215px;
+      background: var(--console-bg);
+      color: var(--console-fg);
+      border: 2px solid #334155;
+      border-radius: 12px;
+      padding: 1rem;
+      font-family: "Consolas", "Monaco", "Courier New", monospace;
+      font-size: 0.89rem;
+      line-height: 1.52;
+      resize: vertical;
+      outline: none;
+    }
+
+    textarea.code-area:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(72, 173, 126, 0.25);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 0.65rem;
+    }
+
+    .btn-run {
+      background: linear-gradient(135deg, var(--green) 0%, var(--teal) 100%);
+      color: #ffffff;
+      border: none;
+      padding: 0.68rem 1.2rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: var(--ease);
+    }
+
+    .btn-run:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 12px rgba(39, 126, 124, 0.28);
+    }
+
+    .btn-soft {
+      background: var(--blue-soft);
+      color: var(--blue-deep);
+      border: 1px solid #93c5fd;
+      padding: 0.68rem 0.95rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: var(--ease);
+    }
+
+    .btn-soft:hover {
+      background: #c7e2ff;
+    }
+
+    .console-box {
+      background: var(--console-bg);
+      color: var(--console-fg);
+      border-radius: 12px;
+      padding: 1rem;
+      min-height: 155px;
+      font-family: "Consolas", "Monaco", "Courier New", monospace;
+      font-size: 0.87rem;
+    }
+
+    .term-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding-bottom: 0.5rem;
+      margin-bottom: 0.6rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 0.75rem;
+      color: #94a3b8;
+    }
+
+    .d-r { width: 10px; height: 10px; border-radius: 50%; background: #ff8a8a; }
+    .d-y { width: 10px; height: 10px; border-radius: 50%; background: #ffd97d; }
+    .d-g { width: 10px; height: 10px; border-radius: 50%; background: #8ce99a; }
+
+    .term-output {
+      white-space: pre-wrap;
+      color: #a7f3d0;
+    }
+
+    .status-box {
+      margin-top: 0.85rem;
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      color: var(--ok-fg);
+      font-size: 0.9rem;
+    }
+
+    .status-box.fail {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-fg);
+    }
+
+    /* =====================================================================
+       MODAL: "sigue intentandolo BUENA SUERTE"
+       ===================================================================== */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(21, 32, 43, 0.58);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: 20px;
+      max-width: 470px;
+      width: 100%;
+      padding: 2rem 1.6rem;
+      text-align: center;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+      border: 3px solid var(--blue-soft);
+      animation: popIn 0.22s ease;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.93); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .modal-badge {
+      display: inline-block;
+      background: var(--green-soft);
+      color: var(--green-deep);
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      margin-bottom: 0.7rem;
+    }
+
+    .modal-msg {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--teal);
+      margin-bottom: 0.7rem;
+      line-height: 1.3;
+    }
+
+    .modal-reasons {
+      text-align: left;
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 0.8rem 1rem 0.8rem 1.8rem;
+      font-size: 0.88rem;
+      color: var(--text);
+      margin-bottom: 1.25rem;
+    }
+
+    .modal-reasons li {
+      margin-bottom: 0.3rem;
+    }
+
+    /* =====================================================================
+       MODAL DE CONSOLA TIPO CODE::BLOCKS
+       ===================================================================== */
+    .cb-modal-card {
+      background: #ffffff;
+      border-radius: 20px;
+      max-width: 750px;
+      width: 100%;
+      padding: 1.65rem;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.28);
+      border: 3px solid var(--green-soft);
+      animation: popIn 0.22s ease;
+      text-align: left;
+    }
+
+    .cb-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .cb-head h3 {
+      color: var(--teal);
+      font-size: 1.25rem;
+    }
+
+    .cb-close {
+      background: var(--blue-soft);
+      color: var(--blue-deep);
+      border: none;
+      padding: 0.42rem 0.85rem;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .cb-steps {
+      background: #f0f9f6;
+      border: 1px solid #b7e4c7;
+      border-radius: 10px;
+      padding: 0.8rem 1rem 0.8rem 1.8rem;
+      font-size: 0.9rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .cb-code-wrap {
+      background: var(--console-bg);
+      color: var(--console-fg);
+      border-radius: 12px;
+      padding: 1rem;
+      overflow-x: auto;
+      margin-bottom: 0.85rem;
+    }
+
+    .cb-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 2.5rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <span class="pill-top">100% Offline &bull; 10 Secciones Profundas + Mascota Guía + Consola Code::Blocks</span>
+    <h1>Aventura de Código: Edición Detallada</h1>
+    <p>Estudia cada tema a fondo con explicaciones técnicas claras, casos prácticos y reglas clave en 6 lenguajes, practica en la consola y resuelve el reto difícil de cada sección.</p>
+  </header>
+
+  <main class="container">
+    <!-- MASCOTA GUÍA -->
+    <section class="card mascot-card" aria-label="Mascota guía interactiva">
+      <div class="mascot-stage" id="mascotStage">
+        <div class="mascot-antenna"></div>
+        <div class="mascot-head">
+          <div class="mascot-eyes">
+            <span class="eye"></span>
+            <span class="eye"></span>
+          </div>
+          <div class="mouth"></div>
+        </div>
+        <div class="mascot-body"></div>
+      </div>
+
+      <div class="mascot-bubble-wrap">
+        <div class="mascot-header-row">
+          <span class="mascot-name">Chipi • Mentor Interactivo</span>
+          <span class="mascot-mood-tag" id="mascotMoodTag">Modo Mentor</span>
+        </div>
+        <div class="mascot-speech" id="mascotSpeech">
+          ¡Hola! Soy Chipi. Te explicaré el porqué de cada concepto antes de que enfrentes el reto difícil de la sección.
+        </div>
+        <div class="mascot-actions">
+          <button type="button" class="btn-soft" id="btnMascotTalk">Hablar con Chipi</button>
+          <button type="button" class="btn-soft" id="btnMascotTopicTip">Explicación Clave del Tema</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SELECTOR DE LENGUAJE Y 10 SECCIONES -->
+    <section class="card" aria-label="Lenguajes y 10 secciones">
+      <div class="top-meta">
+        <span class="tag-label">1. Selecciona un lenguaje</span>
+        <span class="xp-pill" id="progressPill">Retos resueltos: 0 / 10</span>
+      </div>
+      <div class="lang-grid" id="langGrid"></div>
+
+      <div class="sections-bar-head">
+        <span class="tag-label">2. Secciones del temario (1 al 10)</span>
+        <button type="button" class="btn-soft" id="btnOpenCodeBlocks">Consola Code::Blocks (Copiar y Pegar)</button>
+      </div>
+      <div class="sections-grid" id="sectionsGrid"></div>
+    </section>
+
+    <div id="dynamicArea" class="panel-anim">
+      <!-- EXPLICACIÓN DETALLADA DE LA SECCIÓN + EJEMPLO -->
+      <section class="card lesson-card" aria-label="Explicación detallada de la sección">
+        <div class="lesson-top">
+          <h2 class="lesson-title" id="lessonTitle">Sección 1</h2>
+          <span class="sec-badge" id="secBadge">Python • Sección 1 / 10</span>
+        </div>
+
+        <p class="deep-summary" id="lessonDesc"></p>
+        <div class="deep-detail" id="lessonDeepDetail"></div>
+
+        <div class="lesson-grid">
+          <div class="info-subgrid">
+            <div class="detail-box">
+              <strong>Pasos para aplicarlo</strong>
+              <ol id="lessonSteps"></ol>
+            </div>
+            <div class="detail-box blue-box">
+              <strong>Reglas y buenas prácticas</strong>
+              <ul id="lessonBestPractices"></ul>
+            </div>
+          </div>
+
+          <div class="code-panel">
+            <div class="code-toolbar">
+              <span class="code-tag" id="exampleTag">Ejemplo Comentado</span>
+              <button type="button" class="btn-copy" id="btnCopyExample">Copiar Ejemplo</button>
+            </div>
+            <pre id="exampleCode"></pre>
+            <div class="code-caption" id="exampleNote"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RETO DIFÍCIL + CONSOLA EJECUTABLE -->
+      <section class="card challenge-card" aria-label="Problema difícil de la sección">
+        <span class="hard-tag">RETO DIFÍCIL AL FINAL DE LA SECCIÓN</span>
+        <h2 id="challengeTitle">Problema Final de Sección</h2>
+        <div class="challenge-statement" id="challengeStatement"></div>
+
+        <div class="editor-layout">
+          <div>
+            <label for="solverEditor" class="tag-label" style="display:block; margin-bottom:0.45rem;">Editor de solución:</label>
+            <textarea id="solverEditor" class="code-area" spellcheck="false"></textarea>
+            <div class="btn-row">
+              <button type="button" class="btn-run" id="btnVerifyChallenge">&#9654; Probar y Resolver Reto</button>
+              <button type="button" class="btn-soft" id="btnShowHint">Ver Pista</button>
+              <button type="button" class="btn-soft" id="btnResetChallenge">Reiniciar Reto</button>
+            </div>
+            <p id="hintText" style="display:none; margin-top:0.65rem; font-size:0.88rem; color:#0369a1; background:#e0f2fe; padding:0.7rem 0.9rem; border-radius:8px;"></p>
+          </div>
+
+          <div>
+            <div class="console-box">
+              <div class="term-dots">
+                <span class="d-r"></span>
+                <span class="d-y"></span>
+                <span class="d-g"></span>
+                <span>Consola Simulada</span>
+              </div>
+              <div class="term-output" id="consoleOutput">Escribe tu solución y pulsa "Probar y Resolver Reto".</div>
+            </div>
+
+            <div class="status-box" id="statusBox">
+              <strong>Estado del reto:</strong> <span id="statusText">Pendiente de resolver.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- PANTALLITA DE ERROR: "sigue intentandolo BUENA SUERTE" -->
+  <div class="modal-backdrop" id="retryModal" role="dialog" aria-modal="true" aria-labelledby="retryModalMsg">
+    <div class="modal-card">
+      <span class="modal-badge">¡Aún no resuelto!</span>
+      <div class="modal-msg" id="retryModalMsg">sigue intentandolo BUENA SUERTE</div>
+      <ul class="modal-reasons" id="retryReasons"></ul>
+      <button type="button" class="btn-run" id="btnCloseRetry">Volver a Intentar</button>
+    </div>
+  </div>
+
+  <!-- MODAL DE CONSOLA TIPO CODE::BLOCKS -->
+  <div class="modal-backdrop" id="codeBlocksModal" role="dialog" aria-modal="true" aria-labelledby="cbModalTitle">
+    <div class="cb-modal-card">
+      <div class="cb-head">
+        <h3 id="cbModalTitle">Consola Tipo Code::Blocks — Copiar y Pegar</h3>
+        <button type="button" class="cb-close" id="btnCloseCb">Cerrar</button>
+      </div>
+      <ol class="cb-steps">
+        <li>Copia el código usando <strong>Copiar para Code::Blocks</strong>.</li>
+        <li>Pégalo en tu consola / entorno tipo Code::Blocks o archivo local correspondiente.</li>
+        <li>Compila o ejecuta para observar el comportamiento real en tu equipo.</li>
+      </ol>
+      <div class="cb-code-wrap">
+        <div class="code-toolbar">
+          <span class="code-tag" id="cbCodeLabel">Código listo para copiar</span>
+          <button type="button" class="btn-copy" id="btnCopyCb">Copiar para Code::Blocks</button>
+        </div>
+        <pre id="cbCodePre"></pre>
+      </div>
+      <div class="cb-footer">
+        <span id="cbCopyFeedback" style="font-size:0.86rem; color:var(--teal); font-weight:700;"></span>
+        <button type="button" class="btn-soft" id="btnSwitchCbSource">Alternar Plantilla Completa / Fragmento</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>Aventura de Código Pro &bull; 100% Offline con HTML, CSS y JavaScript puro.</p>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. TEMARIO DE 10 SECCIONES CON EXPLICACIONES DETALLADAS Y BUENAS PRÁCTICAS
+    // =========================================================================
+    const SECTION_TEMPLATES = [
+      {
+        num: 1,
+        short: "Sec. 1",
+        topic: "Variables, Memoria y Tipos de Datos",
+        desc: "Una variable es una referencia con nombre hacia una posición de memoria donde el programa almacena datos que pueden cambiar durante la ejecución.",
+        deepDetail: "Comprender el tipo de dato (entero, decimal, texto, booleano o estructura) evita errores de conversión y de memoria. En lenguajes compilados como C, C++ y Java declaras el tipo de forma explícita; en Python se infiere dinámicamente; en HTML se modelan atributos y en SQL columnas tipadas.",
+        mascotTip: "No nombres variables como 'x1' o 'cosa': usa nombres que describan qué representan (como 'monedas' o 'bono') y verifica el tipo de dato que exige cada lenguaje.",
+        steps: [
+          "Identifica qué dato necesitas recordar y de qué tipo es.",
+          "Asigna un nombre descriptivo y un valor inicial claro.",
+          "Utiliza la variable en cálculos o mensajes posteriores."
+        ],
+        bestPractices: [
+          "Inicializa las variables antes de leerlas.",
+          "Evita espacios o símbolos especiales en los identificadores.",
+          "No confundas números (15) con cadenas de texto (\"15\")."
+        ],
+        hardProblem: "Reto Difícil 1: Crea una variable 'monedas' con valor 15 y otra 'bono' con valor 35. Calcula o muestra el total de 50 en la salida.",
+        hint: "Pista: define `monedas = 15`, `bono = 35` (o equivalentes en tu lenguaje) y haz que la consola muestre `50` o el cálculo.",
+        requiredVar: "monedas",
+        expectedNumber: 50
+      },
+      {
+        num: 2,
+        short: "Sec. 2",
+        topic: "Operadores Aritméticos y Precedencia",
+        desc: "Los operadores aritméticos (+, -, *, /, %) transforman valores numéricos para calcular totales, promedios, porcentajes o tiempos.",
+        deepDetail: "La precedencia de operadores determina qué operación ocurre primero: multiplicación y división suelen evaluarse antes que suma y resta, salvo que uses paréntesis (). En lenguajes con tipos enteros, dividir dos enteros puede truncar decimales.",
+        mascotTip: "Cuando una fórmula tenga varias operaciones, usa paréntesis para dejar claro el orden de cálculo y no depender de memoria en la precedencia.",
+        steps: [
+          "Prepara las variables o números sobre los que operarás.",
+          "Aplica el operador correcto (+, -, *, /).",
+          "Guarda o muestra el resultado calculado."
+        ],
+        bestPractices: [
+          "Usa paréntesis para explicitar fórmulas complejas.",
+          "Valida denominadores para no dividir entre cero.",
+          "Revisa si tu lenguaje usa división entera o decimal."
+        ],
+        hardProblem: "Reto Difícil 2: Calcula el daño total de 6 ataques de 12 puntos cada uno (6 * 12 = 72) y muéstralo en consola.",
+        hint: "Pista: usa una variable o expresión que evalúe a `72` y muéstrala con la instrucción de salida del lenguaje.",
+        requiredVar: "dano",
+        expectedNumber: 72
+      },
+      {
+        num: 3,
+        short: "Sec. 3",
+        topic: "Condicionales y Ramificación (if / else)",
+        desc: "Las estructuras condicionales permiten que el flujo del programa se bifurque según el resultado verdadero o falso de una expresión booleana.",
+        deepDetail: "Cada comparación (>, <, >=, <=, ==, !=) produce un valor lógico. El programa evalúa la condición de arriba hacia abajo y entra únicamente al bloque que se cumpla, evitando ejecutar caminos incompatibles.",
+        mascotTip: "Comprueba siempre los casos límite: ¿qué ocurre exactamente cuando la variable es igual al umbral (por ejemplo >= 50) frente a un punto por debajo?",
+        steps: [
+          "Define el valor a evaluar en una variable.",
+          "Escribe la condición de comparación con claridad.",
+          "Define las acciones para cuando se cumple (y alternativas si no)."
+        ],
+        bestPractices: [
+          "No confundas '=' (asignación) con '==' (comparación de igualdad).",
+          "Cubre los casos límite (mayor o igual, menor o igual).",
+          "Mantén las condiciones legibles y directas."
+        ],
+        hardProblem: "Reto Difícil 3: Declara 'energia = 85'. Si es mayor o igual a 50, muestra 'Listo para avanzar'; si no, 'Recargar energia'.",
+        hint: "Pista: usa `energia = 85` y una condición `if` que muestre `Listo para avanzar`.",
+        requiredVar: "energia",
+        expectedOutputSub: "Listo para avanzar"
+      },
+      {
+        num: 4,
+        short: "Sec. 4",
+        topic: "Condiciones Compuestas y Álgebra Booleana",
+        desc: "Combina múltiples criterios mediante operadores lógicos como Y (AND / &&), O (OR / ||) y negación (NOT / !) para reglas de negocio precisas.",
+        deepDetail: "Con Y lógico (&& / and), todas las condiciones deben ser verdaderas para que el bloque se ejecute. Con O lógico (|| / or), basta con que al menos una condición sea verdadera. Muchos lenguajes aplican evaluación en cortocircuito para optimizar el rendimiento.",
+        mascotTip: "Si necesitas que se cumplan dos requisitos a la vez (como tener nivel suficiente Y tener llave), verifica cada variable antes de escribir la condición compuesta.",
+        steps: [
+          "Declara cada variable o criterio independiente.",
+          "Une las comparaciones con el operador lógico adecuado.",
+          "Muestra el resultado cuando se satisfaga la regla."
+        ],
+        bestPractices: [
+          "Agrupa subcondiciones con paréntesis cuando mezcles Y y O.",
+          "Escribe condiciones positivas fáciles de leer.",
+          "Prueba escenarios donde solo una parte sea verdadera."
+        ],
+        hardProblem: "Reto Difícil 4: Crea 'nivel = 5' y 'llave = 1'. Si nivel >= 3 y llave == 1, muestra 'Cofre abierto'.",
+        hint: "Pista: asigna `nivel = 5` y `llave = 1`, revisa con `if` y muestra `Cofre abierto`.",
+        requiredVar: "nivel",
+        expectedOutputSub: "Cofre abierto"
+      },
+      {
+        num: 5,
+        short: "Sec. 5",
+        topic: "Bucles Deterministas (for y Repetición)",
+        desc: "Los bucles 'for' automatizan tareas repetitivas cuando conoces de antemano cuántas iteraciones o qué secuencia de elementos deseas recorrer.",
+        deepDetail: "En cada iteración se actualiza el contador o se avanza al siguiente elemento. Esto reduce la duplicación de código, facilita el mantenimiento y evita errores manuales al procesar secuencias de pasos.",
+        mascotTip: "Revisa dónde empieza y dónde termina tu contador (por ejemplo de 1 a 3) para que no te falte ni te sobre ninguna vuelta.",
+        steps: [
+          "Establece el valor inicial y la condición de parada o rango.",
+          "Escribe la instrucción que debe repetirse en cada vuelta.",
+          "Incrementa o avanza el contador en cada ciclo."
+        ],
+        bestPractices: [
+          "Verifica límites iniciales y finales (off-by-one).",
+          "Evita modificar el contador de forma confusa dentro del cuerpo.",
+          "Usa nombres claros para variables de ciclo como 'i' o 'vuelta'."
+        ],
+        hardProblem: "Reto Difícil 5: Usa una variable 'vueltas = 3' o un bucle para mostrar 'Vuelta 1', 'Vuelta 2' y 'Vuelta 3' (o 'Vuelta 3' al final).",
+        hint: "Pista: incluye `Vuelta 3` en la salida de tu programa.",
+        expectedOutputSub: "Vuelta 3"
+      },
+      {
+        num: 6,
+        short: "Sec. 6",
+        topic: "Bucles Condicionales (while y Control de Flujo)",
+        desc: "El bucle 'while' repite un bloque mientras una condición permanezca verdadera, ideal cuando el número exacto de pasos depende del estado del programa.",
+        deepDetail: "A diferencia de un 'for' contado, 'while' evalúa su condición antes de cada vuelta. Es fundamental que alguna instrucción dentro del ciclo haga avanzar o cambiar el estado para que la condición eventualmente se vuelva falsa.",
+        mascotTip: "Todo bucle 'while' necesita un avance claro hacia su fin; de lo contrario, el programa se quedaría repitiendo la misma condición sin detenerse.",
+        steps: [
+          "Define el estado inicial antes de entrar al 'while'.",
+          "Comprueba la condición que mantiene activo el ciclo.",
+          "Actualiza el estado en cada iteración y muestra el cierre."
+        ],
+        bestPractices: [
+          "Garantiza siempre una condición de salida alcanzable.",
+          "Comprueba qué pasa si la condición ya es falsa desde el inicio.",
+          "Separa claramente el proceso del mensaje final."
+        ],
+        hardProblem: "Reto Difícil 6: Simula una cuenta o avance hasta 'Meta alcanzada' usando una variable 'pasos = 3'.",
+        hint: "Pista: define `pasos = 3` y muestra `Meta alcanzada`.",
+        requiredVar: "pasos",
+        expectedOutputSub: "Meta alcanzada"
+      },
+      {
+        num: 7,
+        short: "Sec. 7",
+        topic: "Funciones, Encapsulación y Reutilización",
+        desc: "Una función encapsula una tarea específica con un nombre claro para poder reutilizarla, probarla por separado y mantener el código modular.",
+        deepDetail: "Al aislar una operación (como calcular el doble de un valor o validar un dato), evitas repetir lógica en distintos lugares del programa. Si mañana cambia la regla, solo la actualizas en un punto.",
+        mascotTip: "Piensa en una función como una máquina pequeña: entra un dato, hace su trabajo limpio y entrega el resultado esperado.",
+        steps: [
+          "Define la responsabilidad exacta de la función.",
+          "Calcula o transforma el valor de entrada.",
+          "Devuelve o imprime el resultado final."
+        ],
+        bestPractices: [
+          "Dale a cada función una única responsabilidad clara.",
+          "Usa nombres que indiquen una acción (ej. calcular, obtener, validar).",
+          "Comprueba el valor devuelto antes de mostrarlo."
+        ],
+        hardProblem: "Reto Difícil 7: Crea una variable 'base = 10' y calcula el doble (20) mostrando 'Doble: 20' o '20'.",
+        hint: "Pista: usa `base = 10` y muestra `20` en la salida.",
+        requiredVar: "base",
+        expectedNumber: 20
+      },
+      {
+        num: 8,
+        short: "Sec. 8",
+        topic: "Colecciones, Arreglos y Conjuntos de Datos",
+        desc: "Las colecciones permiten agrupar múltiples valores relacionados bajo una misma estructura para recorrerlos, contarlos o resumirlos.",
+        deepDetail: "En vez de crear decenas de variables sueltas, las colecciones (listas, arreglos, conjuntos o tablas en SQL) representan grupos homogéneos o registros estructurados de forma ordenada.",
+        mascotTip: "Cuando trabajes con varios elementos, verifica siempre el conteo total o el resumen que debes reportar en la salida.",
+        steps: [
+          "Agrupa los elementos o registros relacionados.",
+          "Procesa o resume la información del conjunto.",
+          "Imprime el resultado consolidado."
+        ],
+        bestPractices: [
+          "Mantén datos del mismo tipo dentro de una colección.",
+          "Usa nombres en plural para colecciones (ej. niveles, usuarios).",
+          "Verifica el tamaño o cantidad total antes de reportar."
+        ],
+        hardProblem: "Reto Difícil 8: Simula el procesamiento de una colección de 4 niveles y muestra 'Total niveles: 4'.",
+        hint: "Pista: haz que la salida contenga `Total niveles: 4`.",
+        expectedOutputSub: "Total niveles: 4"
+      },
+      {
+        num: 9,
+        short: "Sec. 9",
+        topic: "Entrada, Salida y Comunicación con el Usuario",
+        desc: "La entrada y la salida son la interfaz de comunicación de tu programa: reciben información externa y presentan resultados claros al usuario.",
+        deepDetail: "Un buen programa no solo calcula bien por dentro; también comunica sus resultados con mensajes precisos, formatos legibles y etiquetas o consultas bien estructuradas.",
+        mascotTip: "Revisa la ortografía y las mayúsculas de los mensajes de salida: un pequeño cambio de letra puede hacer que una validación no coincida.",
+        steps: [
+          "Prepara el dato o mensaje que se va a comunicar.",
+          "Aplica la función, etiqueta o consulta de salida correspondiente.",
+          "Comprueba que el texto en consola sea claro y exacto."
+        ],
+        bestPractices: [
+          "Redacta mensajes descriptivos y fáciles de leer.",
+          "Cierra correctamente todas las comillas o etiquetas.",
+          "Separa la lógica de cálculo de la presentación en pantalla."
+        ],
+        hardProblem: "Reto Difícil 9: Crea una variable o mensaje de bienvenida que muestre 'Bienvenido al sistema'.",
+        hint: "Pista: incluye una salida con el texto `Bienvenido al sistema`.",
+        expectedOutputSub: "Bienvenido al sistema"
+      },
+      {
+        num: 10,
+        short: "Sec. 10",
+        topic: "Depuración, Calidad y Proyecto Integrador",
+        desc: "Depurar es investigar, localizar y corregir fallos de sintaxis o lógica de forma metódica para entregar un programa confiable.",
+        deepDetail: "Los errores más frecuentes en principiantes son olvidar delimitadores (';', ':', '{}', '</etiqueta>'), dejar comillas abiertas o equivocarse en una condición. Leer el mensaje de error y aislar cada línea acelera la solución.",
+        mascotTip: "¡Última sección! Revisa línea por línea tu código antes de pulsar ejecutar: cada símbolo tiene un propósito exacto.",
+        steps: [
+          "Integra variables, condiciones y salida en una solución coherente.",
+          "Revisa signos de puntuación, cierres y nombres de variables.",
+          "Ejecuta y verifica la salida final en consola."
+        ],
+        bestPractices: [
+          "Corrige un error a la vez y vuelve a probar.",
+          "Comprueba siempre los requisitos exactos del enunciado.",
+          "Apóyate en la consola y en las pistas cuando lo necesites."
+        ],
+        hardProblem: "Reto Difícil 10 (Jefe Final): Crea 'puntos = 100', verifica si es >= 100 y muestra 'Maestro del Codigo'.",
+        hint: "Pista: usa `puntos = 100` y muestra `Maestro del Codigo`.",
+        requiredVar: "puntos",
+        expectedOutputSub: "Maestro del Codigo"
+      }
+    ];
+
+    const MASCOT_CHATS = [
+      "Leer la explicación detallada y las buenas prácticas de cada sección te ahorra la mayoría de los errores de sintaxis.",
+      "Si aparece 'sigue intentandolo BUENA SUERTE', revisa los puntos señalados en la ventana y ajusta tu código paso a paso.",
+      "Puedes abrir 'Consola Code::Blocks' para copiar una plantilla lista y probarla en tu entorno local.",
+      "Cada sección combina teoría, ejemplo comentado y un reto difícil para afianzar lo aprendido."
+    ];
+
+    const LANGUAGES = {
+      python: {
+        name: "Python",
+        cbTitle: "Consola Tipo Code::Blocks / Terminal Python",
+        wrapCodeBlocks(code) {
+          return `# Ejecuta este archivo (.py) en tu consola o entorno tipo Code::Blocks\n${code}\n`;
+        },
+        buildExample(sec) {
+          switch (sec.num) {
+            case 1: return `nombre = "Alex"\nmonedas = 15\nbono = 35\nprint(monedas + bono)`;
+            case 2: return `ataques = 6\ndanio_unidad = 12\ndano = ataques * danio_unidad\nprint(dano)`;
+            case 3: return `energia = 85\nif energia >= 50:\n    print("Listo para avanzar")\nelse:\n    print("Recargar energia")`;
+            case 4: return `nivel = 5\nllave = 1\nif nivel >= 3 and llave == 1:\n    print("Cofre abierto")`;
+            case 5: return `vueltas = 3\nfor i in range(1, vueltas + 1):\n    print("Vuelta", i)`;
+            case 6: return `pasos = 3\nwhile pasos > 0:\n    pasos = pasos - 1\nprint("Meta alcanzada")`;
+            case 7: return `base = 10\ndef doble(x):\n    return x * 2\nprint(doble(base))`;
+            case 8: return `niveles = [1, 2, 3, 4]\nprint("Total niveles:", len(niveles))`;
+            case 9: return `saludo = "Bienvenido al sistema"\nprint(saludo)`;
+            default: return `puntos = 100\nif puntos >= 100:\n    print("Maestro del Codigo")`;
+          }
+        },
+        buildNote(sec) {
+          return `En Python, la indentación (espacios) define los bloques de ${sec.topic.toLowerCase()} sin usar llaves.`;
+        },
+        buildStarter(sec) {
+          return `# ${sec.topic}\n${this.buildExample(sec)}`;
+        }
+      },
+      c: {
+        name: "C",
+        cbTitle: "Consola Tipo Code::Blocks (C / GCC)",
+        wrapCodeBlocks(code) {
+          return `#include <stdio.h>\n\nint main() {\n    ${code.split("\n").join("\n    ")}\n    return 0;\n}`;
+        },
+        buildExample(sec) {
+          switch (sec.num) {
+            case 1: return `int monedas = 15;\nint bono = 35;\nprintf("%d\\n", monedas + bono);`;
+            case 2: return `int dano = 6 * 12;\nprintf("%d\\n", dano);`;
+            case 3: return `int energia = 85;\nif (energia >= 50) {\n    printf("Listo para avanzar\\n");\n}`;
+            case 4: return `int nivel = 5;\nint llave = 1;\nif (nivel >= 3 && llave == 1) {\n    printf("Cofre abierto\\n");\n}`;
+            case 5: return `int vueltas = 3;\nfor (int i = 1; i <= vueltas; i++) {\n    printf("Vuelta %d\\n", i);\n}`;
+            case 6: return `int pasos = 3;\nwhile (pasos > 0) {\n    pasos = pasos - 1;\n}\nprintf("Meta alcanzada\\n");`;
+            case 7: return `int base = 10;\nint res = base * 2;\nprintf("%d\\n", res);`;
+            case 8: return `int niveles = 4;\nprintf("Total niveles: %d\\n", niveles);`;
+            case 9: return `printf("Bienvenido al sistema\\n");`;
+            default: return `int puntos = 100;\nif (puntos >= 100) {\n    printf("Maestro del Codigo\\n");\n}`;
+          }
+        },
+        buildNote(sec) {
+          return `En C, cada sentencia simple termina con ';' y los bloques usan '{' y '}' con tipado explícito.`;
+        },
+        buildStarter(sec) {
+          return `// ${sec.topic}\n${this.buildExample(sec)}`;
+        }
+      },
+      cpp: {
+        name: "C++",
+        cbTitle: "Consola Tipo Code::Blocks (C++ / MinGW)",
+        wrapCodeBlocks(code) {
+          return `#include <iostream>\nusing namespace std;\n\nint main() {\n    ${code.split("\n").join("\n    ")}\n    return 0;\n}`;
+        },
+        buildExample(sec) {
+          switch (sec.num) {
+            case 1: return `int monedas = 15;\nint bono = 35;\ncout << (monedas + bono) << "\\n";`;
+            case 2: return `int dano = 6 * 12;\ncout << dano << "\\n";`;
+            case 3: return `int energia = 85;\nif (energia >= 50) {\n    cout << "Listo para avanzar\\n";\n}`;
+            case 4: return `int nivel = 5;\nint llave = 1;\nif (nivel >= 3 && llave == 1) {\n    cout << "Cofre abierto\\n";\n}`;
+            case 5: return `int vueltas = 3;\nfor (int i = 1; i <= vueltas; i++) {\n    cout << "Vuelta " << i << "\\n";\n}`;
+            case 6: return `int pasos = 3;\nwhile (pasos > 0) {\n    pasos = pasos - 1;\n}\ncout << "Meta alcanzada\\n";`;
+            case 7: return `int base = 10;\ncout << (base * 2) << "\\n";`;
+            case 8: return `int niveles = 4;\ncout << "Total niveles: " << niveles << "\\n";`;
+            case 9: return `cout << "Bienvenido al sistema\\n";`;
+            default: return `int puntos = 100;\nif (puntos >= 100) {\n    cout << "Maestro del Codigo\\n";\n}`;
+          }
+        },
+        buildNote(sec) {
+          return `En C++, 'cout <<' envía datos al flujo de salida estándar y cada sentencia termina en ';'.`;
+        },
+        buildStarter(sec) {
+          return `// ${sec.topic}\n${this.buildExample(sec)}`;
+        }
+      },
+      java: {
+        name: "Java",
+        cbTitle: "Consola Tipo Code::Blocks / JDK (Main.java)",
+        wrapCodeBlocks(code) {
+          return `public class Main {\n    public static void main(String[] args) {\n        ${code.split("\n").join("\n        ")}\n    }\n}`;
+        },
+        buildExample(sec) {
+          switch (sec.num) {
+            case 1: return `int monedas = 15;\nint bono = 35;\nSystem.out.println(monedas + bono);`;
+            case 2: return `int dano = 6 * 12;\nSystem.out.println(dano);`;
+            case 3: return `int energia = 85;\nif (energia >= 50) {\n    System.out.println("Listo para avanzar");\n}`;
+            case 4: return `int nivel = 5;\nint llave = 1;\nif (nivel >= 3 && llave == 1) {\n    System.out.println("Cofre abierto");\n}`;
+            case 5: return `int vueltas = 3;\nfor (int i = 1; i <= vueltas; i++) {\n    System.out.println("Vuelta " + i);\n}`;
+            case 6: return `int pasos = 3;\nwhile (pasos > 0) {\n    pasos = pasos - 1;\n}\nSystem.out.println("Meta alcanzada");`;
+            case 7: return `int base = 10;\nSystem.out.println(base * 2);`;
+            case 8: return `int niveles = 4;\nSystem.out.println("Total niveles: " + niveles);`;
+            case 9: return `System.out.println("Bienvenido al sistema");`;
+            default: return `int puntos = 100;\nif (puntos >= 100) {\n    System.out.println("Maestro del Codigo");\n}`;
+          }
+        },
+        buildNote(sec) {
+          return `En Java, las sentencias terminan en ';' y la salida en consola se realiza con System.out.println().`;
+        },
+        buildStarter(sec) {
+          return `// ${sec.topic}\n${this.buildExample(sec)}`;
+        }
+      },
+      html: {
+        name: "HTML",
+        cbTitle: "Consola / Archivo HTML (Abrir en Navegador o IDE)",
+        wrapCodeBlocks(code) {
+          return `<!DOCTYPE html>\n<html lang="es">\n<head><meta charset="UTF-8"><title>Seccion</title></head>\n<body>\n${code}\n</body>\n</html>`;
+        },
+        buildExample(sec) {
+          switch (sec.num) {
+            case 1: return `<p id="monedas" data-val="15">50</p>`;
+            case 2: return `<p id="dano">72</p>`;
+            case 3: return `<p id="energia" data-val="85">Listo para avanzar</p>`;
+            case 4: return `<p id="nivel" data-val="5">Cofre abierto</p>`;
+            case 5: return `<ul><li>Vuelta 1</li><li>Vuelta 2</li><li>Vuelta 3</li></ul>`;
+            case 6: return `<p id="pasos" data-val="3">Meta alcanzada</p>`;
+            case 7: return `<p id="base" data-val="10">20</p>`;
+            case 8: return `<p>Total niveles: 4</p>`;
+            case 9: return `<h1>Bienvenido al sistema</h1>`;
+            default: return `<p id="puntos" data-val="100">Maestro del Codigo</p>`;
+          }
+        },
+        buildNote(sec) {
+          return `En HTML, las etiquetas estructuran y marcan el contenido con atributos como id o data-* y cierre </etiqueta>.`;
+        },
+        buildStarter(sec) {
+          return `<!-- ${sec.topic} -->\n${this.buildExample(sec)}`;
+        }
+      },
+      sql: {
+        name: "SQL",
+        cbTitle: "Consola SQL / Script de Base de Datos",
+        wrapCodeBlocks(code) {
+          return `-- Script SQL de prueba\n${code}\n`;
+        },
+        buildExample(sec) {
+          switch (sec.num) {
+            case 1: return `SELECT 15 + 35 AS monedas;`;
+            case 2: return `SELECT 6 * 12 AS dano;`;
+            case 3: return `SELECT 'Listo para avanzar' AS estado;`;
+            case 4: return `SELECT 'Cofre abierto' AS cofre;`;
+            case 5: return `SELECT 'Vuelta 3' AS vuelta;`;
+            case 6: return `SELECT 'Meta alcanzada' AS meta;`;
+            case 7: return `SELECT 10 * 2 AS base;`;
+            case 8: return `SELECT 'Total niveles: 4' AS resumen;`;
+            case 9: return `SELECT 'Bienvenido al sistema' AS mensaje;`;
+            default: return `SELECT 'Maestro del Codigo' AS rango;`;
+          }
+        },
+        buildNote(sec) {
+          return `En SQL, las consultas declarativas como SELECT expresan qué resultado obtener y terminan en ';'.`;
+        },
+        buildStarter(sec) {
+          return `-- ${sec.topic}\n${this.buildExample(sec)}`;
+        }
+      }
+    };
+
+    // =========================================================================
+    // 2. ESTADO Y REFERENCIAS AL DOM
+    // =========================================================================
+    const ui = {
+      mascotStage: document.getElementById("mascotStage"),
+      mascotMoodTag: document.getElementById("mascotMoodTag"),
+      mascotSpeech: document.getElementById("mascotSpeech"),
+      btnMascotTalk: document.getElementById("btnMascotTalk"),
+      btnMascotTopicTip: document.getElementById("btnMascotTopicTip"),
+      langGrid: document.getElementById("langGrid"),
+      sectionsGrid: document.getElementById("sectionsGrid"),
+      progressPill: document.getElementById("progressPill"),
+      dynamicArea: document.getElementById("dynamicArea"),
+      lessonTitle: document.getElementById("lessonTitle"),
+      secBadge: document.getElementById("secBadge"),
+      lessonDesc: document.getElementById("lessonDesc"),
+      lessonDeepDetail: document.getElementById("lessonDeepDetail"),
+      lessonSteps: document.getElementById("lessonSteps"),
+      lessonBestPractices: document.getElementById("lessonBestPractices"),
+      exampleTag: document.getElementById("exampleTag"),
+      exampleCode: document.getElementById("exampleCode"),
+      exampleNote: document.getElementById("exampleNote"),
+      btnCopyExample: document.getElementById("btnCopyExample"),
+      challengeTitle: document.getElementById("challengeTitle"),
+      challengeStatement: document.getElementById("challengeStatement"),
+      solverEditor: document.getElementById("solverEditor"),
+      btnVerifyChallenge: document.getElementById("btnVerifyChallenge"),
+      btnShowHint: document.getElementById("btnShowHint"),
+      btnResetChallenge: document.getElementById("btnResetChallenge"),
+      hintText: document.getElementById("hintText"),
+      consoleOutput: document.getElementById("consoleOutput"),
+      statusBox: document.getElementById("statusBox"),
+      statusText: document.getElementById("statusText"),
+      retryModal: document.getElementById("retryModal"),
+      retryModalMsg: document.getElementById("retryModalMsg"),
+      retryReasons: document.getElementById("retryReasons"),
+      btnCloseRetry: document.getElementById("btnCloseRetry"),
+      btnOpenCodeBlocks: document.getElementById("btnOpenCodeBlocks"),
+      codeBlocksModal: document.getElementById("codeBlocksModal"),
+      cbModalTitle: document.getElementById("cbModalTitle"),
+      cbCodeLabel: document.getElementById("cbCodeLabel"),
+      cbCodePre: document.getElementById("cbCodePre"),
+      btnCopyCb: document.getElementById("btnCopyCb"),
+      btnCloseCb: document.getElementById("btnCloseCb"),
+      btnSwitchCbSource: document.getElementById("btnSwitchCbSource"),
+      cbCopyFeedback: document.getElementById("cbCopyFeedback")
+    };
+
+    let currentLang = "python";
+    let currentSecIdx = 0;
+    let cbShowFullWrapper = true;
+    let chatIndex = 0;
+    const solvedMap = {};
+
+    function setMascotMessage(moodClass, moodLabel, text) {
+      ui.mascotStage.classList.remove("mood-cheer", "mood-encourage");
+      if (moodClass) {
+        ui.mascotStage.classList.add(moodClass);
+      }
+      ui.mascotMoodTag.textContent = moodLabel;
+      ui.mascotSpeech.textContent = text;
+    }
+
+    // =========================================================================
+    // 3. RENDERIZADO DE LENGUAJES, 10 SECCIONES Y RETO
+    // =========================================================================
+    function renderLangButtons() {
+      ui.langGrid.innerHTML = "";
+      Object.keys(LANGUAGES).forEach((key) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "lang-btn" + (key === currentLang ? " active" : "");
+        btn.innerHTML = `<span class="dot"></span><span>${escapeHtml(LANGUAGES[key].name)}</span>`;
+        btn.addEventListener("click", () => {
+          currentLang = key;
+          currentSecIdx = 0;
+          updateAll();
+        });
+        ui.langGrid.appendChild(btn);
+      });
+    }
+
+    function renderSectionsBar() {
+      ui.sectionsGrid.innerHTML = "";
+      let solvedInLang = 0;
+
+      SECTION_TEMPLATES.forEach((sec, idx) => {
+        const key = `${currentLang}_${sec.num}`;
+        const isSolved = Boolean(solvedMap[key]);
+        if (isSolved) solvedInLang++;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "sec-btn" + (idx === currentSecIdx ? " active" : "") + (isSolved ? " solved" : "");
+        btn.textContent = `${sec.short}${isSolved ? " ✓" : ""}`;
+        btn.title = `Sección ${sec.num}: ${sec.topic}`;
+        btn.addEventListener("click", () => {
+          currentSecIdx = idx;
+          updateAll();
+        });
+        ui.sectionsGrid.appendChild(btn);
+      });
+
+      ui.progressPill.textContent = `Retos resueltos en ${LANGUAGES[currentLang].name}: ${solvedInLang} / 10`;
+    }
+
+    function updateAll() {
+      renderLangButtons();
+      renderSectionsBar();
+
+      const langObj = LANGUAGES[currentLang];
+      const sec = SECTION_TEMPLATES[currentSecIdx];
+
+      ui.dynamicArea.classList.remove("panel-anim");
+      void ui.dynamicArea.offsetWidth;
+      ui.dynamicArea.classList.add("panel-anim");
+
+      ui.lessonTitle.textContent = `Sección ${sec.num}: ${sec.topic}`;
+      ui.secBadge.textContent = `${langObj.name} • Sección ${sec.num} / 10`;
+      ui.lessonDesc.textContent = sec.desc;
+      ui.lessonDeepDetail.textContent = sec.deepDetail;
+
+      ui.lessonSteps.innerHTML = sec.steps.map((s) => `<li>${escapeHtml(s)}</li>`).join("");
+      ui.lessonBestPractices.innerHTML = sec.bestPractices.map((b) => `<li>${escapeHtml(b)}</li>`).join("");
+
+      const sampleCode = langObj.buildExample(sec);
+      ui.exampleTag.textContent = `Ejemplo (${langObj.name})`;
+      ui.exampleCode.textContent = sampleCode;
+      ui.exampleNote.textContent = langObj.buildNote(sec);
+
+      ui.challengeTitle.textContent = `Reto Final — Sección ${sec.num}: ${sec.topic}`;
+      ui.challengeStatement.textContent = sec.hardProblem;
+      ui.hintText.textContent = sec.hint;
+      ui.hintText.style.display = "none";
+
+      ui.solverEditor.value = langObj.buildStarter(sec);
+      ui.consoleOutput.textContent = "Listo para probar tu solución. Pulsa \"Probar y Resolver Reto\".";
+
+      const alreadySolved = Boolean(solvedMap[`${currentLang}_${sec.num}`]);
+      ui.statusBox.classList.remove("fail");
+      ui.statusText.textContent = alreadySolved
+        ? "Este reto ya fue resuelto correctamente. Puedes volver a probarlo."
+        : "Resuelve el problema difícil aplicando lo aprendido en esta sección.";
+
+      setMascotMessage(
+        "",
+        "Modo Mentor",
+        `${langObj.name} · Sección ${sec.num} (${sec.topic}): ${sec.mascotTip}`
+      );
+    }
+
+    // =========================================================================
+    // 4. EJECUCIÓN SIMULADA Y VALIDACIÓN DEL RETO DIFÍCIL
+    // =========================================================================
+    function verifyChallenge() {
+      const langObj = LANGUAGES[currentLang];
+      const sec = SECTION_TEMPLATES[currentSecIdx];
+      const code = ui.solverEditor.value;
+      const lines = code.split("\n");
+      const issues = [];
+      const outputLines = [];
+      const vars = {};
+
+      if (!code.trim()) {
+        openRetryModal(["El editor está vacío. Escribe tu solución antes de probar."]);
+        return;
+      }
+
+      lines.forEach((raw, i) => {
+        const lineNum = i + 1;
+        const t = raw.trim();
+        if (!t || t.startsWith("#") || t.startsWith("//") || t.startsWith("--")) return;
+
+        const dq = (t.match(/(?<!\\)"/g) || []).length;
+        if (dq % 2 !== 0) {
+          issues.push(`Línea ${lineNum}: Hay comillas dobles (") sin cerrar.`);
+        }
+        if (currentLang !== "html") {
+          const sq = (t.match(/(?<!\\)'/g) || []).length;
+          if (sq % 2 !== 0) {
+            issues.push(`Línea ${lineNum}: Hay una comilla simple (') sin cerrar.`);
+          }
+        }
+      });
+
+      if (currentLang === "c" || currentLang === "cpp" || currentLang === "java") {
+        const openB = (code.match(/\{/g) || []).length;
+        const closeB = (code.match(/\}/g) || []).length;
+        if (openB !== closeB) {
+          issues.push(`Llaves desbalanceadas: tienes ${openB} '{' y ${closeB} '}'.`);
+        }
+        lines.forEach((raw, i) => {
+          const t = raw.trim();
+          if (!t || t.startsWith("//") || t.startsWith("#") || t.startsWith("import ")) return;
+          const okEnd = t.endsWith("{") || t.endsWith("}") || t.endsWith(";") || t.endsWith(":");
+          if (!okEnd) {
+            issues.push(`Línea ${i + 1}: Falta ';' al final de "${t}".`);
+          }
+        });
+      } else if (currentLang === "python") {
+        lines.forEach((raw, i) => {
+          const t = raw.trim();
+          if (!t || t.startsWith("#")) return;
+          if (/^(if\b.+|elif\b.+|else|for\b.+|while\b.+|def\b.+)$/.test(t) && !t.endsWith(":")) {
+            issues.push(`Línea ${i + 1}: Falta ':' al final del bloque en Python.`);
+          }
+        });
+      } else if (currentLang === "sql") {
+        if (!code.trim().endsWith(";")) {
+          issues.push("En SQL termina tu consulta con punto y coma ';'.");
+        }
+      }
+
+      lines.forEach((raw) => {
+        const t = raw.trim();
+        if (!t || t.startsWith("#") || t.startsWith("//") || t.startsWith("--")) return;
+
+        const assignNum = t.match(/^(?:int\s+|float\s+|double\s+)?([a-zA-Z_]\w*)\s*=\s*(-?\d+(?:\.\d+)?)\s*;?$/);
+        if (assignNum) {
+          vars[assignNum[1]] = Number(assignNum[2]);
+        }
+
+        const addAssign = t.match(/^(?:int\s+|float\s+|double\s+)?([a-zA-Z_]\w*)\s*=\s*([a-zA-Z_]\w*)\s*([+\-*])\s*(-?\d+(?:\.\d+)?)\s*;?$/);
+        if (addAssign) {
+          const baseVal = Number(vars[addAssign[2]] ?? 0);
+          const operand = Number(addAssign[4]);
+          if (addAssign[3] === "+") vars[addAssign[1]] = baseVal + operand;
+          if (addAssign[3] === "-") vars[addAssign[1]] = baseVal - operand;
+          if (addAssign[3] === "*") vars[addAssign[1]] = baseVal * operand;
+        }
+
+        const dataValMatch = t.match(/id="([a-zA-Z_]\w*)"[^>]*data-val="(-?\d+(?:\.\d+)?)"/i);
+        if (dataValMatch) {
+          vars[dataValMatch[1]] = Number(dataValMatch[2]);
+        }
+
+        const litPrint = t.match(/(?:print|System\.out\.println|System\.out\.print|printf)\s*\(\s*["']([^"']*)["']/);
+        const coutPrint = t.match(/cout\s*<<\s*"([^"]*)"/);
+        const sqlSelect = t.match(/^SELECT\s+'([^']*)'/i);
+        const sqlMath = t.match(/^SELECT\s+(-?\d+)\s*([+\-*])\s*(-?\d+)/i);
+        const htmlText = t.match(/^<(?:h1|h2|p|li|button)[^>]*>([^<]+)<\//i);
+
+        if (litPrint) {
+          outputLines.push(litPrint[1].replace(/\\n/g, ""));
+        } else if (coutPrint) {
+          outputLines.push(coutPrint[1].replace(/\\n/g, ""));
+        } else if (sqlSelect) {
+          outputLines.push(sqlSelect[1]);
+        } else if (sqlMath) {
+          const a = Number(sqlMath[1]);
+          const b = Number(sqlMath[3]);
+          const op = sqlMath[2];
+          outputLines.push(String(op === "+" ? a + b : op === "-" ? a - b : a * b));
+        } else if (htmlText) {
+          outputLines.push(htmlText[1].trim());
+        }
+
+        const exprPrint = t.match(/(?:print|System\.out\.println|printf)\s*\(\s*\(?(\d+)\s*([+\-*])\s*(\d+)\)?/);
+        if (exprPrint) {
+          const a = Number(exprPrint[1]);
+          const b = Number(exprPrint[3]);
+          const op = exprPrint[2];
+          outputLines.push(String(op === "+" ? a + b : op === "-" ? a - b : a * b));
+        }
+      });
+
+      if (sec.requiredVar && !Object.prototype.hasOwnProperty.call(vars, sec.requiredVar)) {
+        issues.push(`Debes declarar o usar la variable "${sec.requiredVar}" como pide el reto.`);
+      }
+
+      const combinedOutput = outputLines.join("\n");
+
+      if (typeof sec.expectedNumber === "number") {
+        const hasExpectedNum =
+          Object.values(vars).includes(sec.expectedNumber) ||
+          outputLines.includes(String(sec.expectedNumber)) ||
+          combinedOutput.includes(String(sec.expectedNumber));
+        if (!hasExpectedNum) {
+          issues.push(`El resultado esperado en este reto es ${sec.expectedNumber}. Revisa tu cálculo o salida.`);
+        }
+      }
+
+      if (sec.expectedOutputSub && !combinedOutput.includes(sec.expectedOutputSub)) {
+        issues.push(`La consola debe mostrar "${sec.expectedOutputSub}".`);
+      }
+
+      if (issues.length > 0) {
+        ui.consoleOutput.textContent = outputLines.length > 0
+          ? outputLines.join("\n") + "\n\n[Reto incompleto]"
+          : "[Sin salida válida para completar el reto]";
+        ui.statusBox.classList.add("fail");
+        ui.statusText.textContent = "Revisa los detalles en la ventana emergente y vuelve a intentarlo.";
+        setMascotMessage(
+          "mood-encourage",
+          "Ánimo",
+          "¡Vamos de nuevo! Revisa qué punto faltó en la ventana y ajusta tu código con calma."
+        );
+        openRetryModal(issues);
+        return;
+      }
+
+      solvedMap[`${currentLang}_${sec.num}`] = true;
+      renderSectionsBar();
+
+      ui.consoleOutput.textContent = outputLines.join("\n");
+      ui.statusBox.classList.remove("fail");
+      ui.statusText.textContent = `¡Excelente! Superaste el reto difícil de la Sección ${sec.num} en ${langObj.name}.`;
+      setMascotMessage(
+        "mood-cheer",
+        "¡Reto Superado!",
+        `¡Muy bien hecho! Completaste el reto de la Sección ${sec.num} en ${langObj.name}. Puedes continuar a la siguiente sección.`
+      );
+    }
+
+    function openRetryModal(reasons) {
+      ui.retryModalMsg.textContent = "sigue intentandolo BUENA SUERTE";
+      ui.retryReasons.innerHTML = reasons.map((r) => `<li>${escapeHtml(r)}</li>`).join("");
+      ui.retryModal.classList.add("open");
+    }
+
+    function closeRetryModal() {
+      ui.retryModal.classList.remove("open");
+    }
+
+    // =========================================================================
+    // 5. CONSOLA TIPO CODE::BLOCKS (COPIAR Y PEGAR)
+    // =========================================================================
+    function openCodeBlocksModal() {
+      cbShowFullWrapper = true;
+      refreshCodeBlocksView();
+      ui.cbCopyFeedback.textContent = "";
+      ui.codeBlocksModal.classList.add("open");
+    }
+
+    function refreshCodeBlocksView() {
+      const langObj = LANGUAGES[currentLang];
+      const sec = SECTION_TEMPLATES[currentSecIdx];
+      const example = langObj.buildExample(sec);
+
+      ui.cbModalTitle.textContent = `${langObj.cbTitle} — Sección ${sec.num}`;
+      if (cbShowFullWrapper) {
+        ui.cbCodeLabel.textContent = `Plantilla Completa (${langObj.name})`;
+        ui.cbCodePre.textContent = langObj.wrapCodeBlocks(example);
+      } else {
+        ui.cbCodeLabel.textContent = `Fragmento Directo (${langObj.name})`;
+        ui.cbCodePre.textContent = example;
+      }
+    }
+
+    function copyTextToClipboard(text, feedbackTarget) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          feedbackTarget.textContent = "¡Copiado! Ya puedes pegarlo en tu consola o Code::Blocks.";
+        }).catch(() => {
+          fallbackCopy(text, feedbackTarget);
+        });
+      } else {
+        fallbackCopy(text, feedbackTarget);
+      }
+    }
+
+    function fallbackCopy(text, feedbackTarget) {
+      const temp = document.createElement("textarea");
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      document.body.removeChild(temp);
+      feedbackTarget.textContent = "¡Copiado! Ya puedes pegarlo en tu consola o Code::Blocks.";
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    // =========================================================================
+    // 6. EVENTOS E INICIALIZACIÓN
+    // =========================================================================
+    ui.btnMascotTalk.addEventListener("click", () => {
+      const msg = MASCOT_CHATS[chatIndex % MASCOT_CHATS.length];
+      chatIndex++;
+      setMascotMessage("mood-cheer", "Charlando", msg);
+    });
+
+    ui.btnMascotTopicTip.addEventListener("click", () => {
+      const sec = SECTION_TEMPLATES[currentSecIdx];
+      setMascotMessage("", `Enfoque Sec. ${sec.num}`, sec.mascotTip);
+    });
+
+    ui.btnCopyExample.addEventListener("click", () => {
+      copyTextToClipboard(ui.exampleCode.textContent, ui.statusText);
+    });
+
+    ui.btnVerifyChallenge.addEventListener("click", verifyChallenge);
+
+    ui.btnShowHint.addEventListener("click", () => {
+      const isVis = ui.hintText.style.display === "block";
+      ui.hintText.style.display = isVis ? "none" : "block";
+      if (!isVis) {
+        setMascotMessage("", "Pista Activada", "Activaste la pista del reto. Úsala para armar tu solución paso a paso.");
+      }
+    });
+
+    ui.btnResetChallenge.addEventListener("click", () => {
+      const sec = SECTION_TEMPLATES[currentSecIdx];
+      ui.solverEditor.value = LANGUAGES[currentLang].buildStarter(sec);
+      ui.consoleOutput.textContent = "Editor reiniciado. Pulsa \"Probar y Resolver Reto\".";
+      ui.statusBox.classList.remove("fail");
+      ui.statusText.textContent = "Reto reiniciado.";
+      setMascotMessage("", "Modo Mentor", "Reiniciamos el editor con la base de la sección para que pruebes de nuevo.");
+    });
+
+    ui.btnCloseRetry.addEventListener("click", closeRetryModal);
+    ui.retryModal.addEventListener("click", (e) => {
+      if (e.target === ui.retryModal) closeRetryModal();
+    });
+
+    ui.btnOpenCodeBlocks.addEventListener("click", openCodeBlocksModal);
+    ui.btnCloseCb.addEventListener("click", () => ui.codeBlocksModal.classList.remove("open"));
+    ui.codeBlocksModal.addEventListener("click", (e) => {
+      if (e.target === ui.codeBlocksModal) ui.codeBlocksModal.classList.remove("open");
+    });
+
+    ui.btnSwitchCbSource.addEventListener("click", () => {
+      cbShowFullWrapper = !cbShowFullWrapper;
+      refreshCodeBlocksView();
+    });
+
+    ui.btnCopyCb.addEventListener("click", () => {
+      copyTextToClipboard(ui.cbCodePre.textContent, ui.cbCopyFeedback);
+    });
+
+    document.addEventListener("DOMContentLoaded", updateAll);
+  </script>
+</body>
+</html>
